@@ -24,11 +24,12 @@ p { max-width: 62ch; text-wrap: pretty; }
 a { color: var(--ink); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 img { display: block; max-width: 100%; height: auto; }
-mark { background: var(--butter); color: var(--ink); padding: .05em .35em; }
+mark { white-space: nowrap; background: var(--butter); color: var(--ink); padding: .05em .35em; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 
 .wrap { padding-inline: var(--gutter); }
 .section-lede { font-size: 1.15rem; margin-top: 1rem; }
+.mockup a { color: inherit; }
 .skip { position: absolute; left: -99rem; z-index: 9; background: #fff; padding: .75rem 1rem; }
 .skip:focus { left: 1rem; top: 1rem; }
 .mockup { max-width: none; background: var(--ink); color: #fff; font-size: .9rem; text-align: center; padding: .5rem 1rem; }
@@ -61,7 +62,7 @@ figcaption strong { display: block; font-size: 1.08rem; }
 .level[data-level="1"], circle[data-level="1"] { --c: var(--ink); }
 .level[data-level="2"], circle[data-level="2"] { --c: #7f9ae0; }
 .level[data-level="3"], circle[data-level="3"] { --c: var(--amber); }
-.level[data-level="4"] { --c: var(--slate); }
+.level[data-level="4"], circle[data-level="4"] { --c: #2a9d8f; }
 .level dt { font-weight: 600; color: var(--ink); margin-top: .5rem; }
 .ring { display: none; }
 .dial { margin-top: 3rem; }
@@ -87,6 +88,15 @@ circle.on { stroke-width: 46; opacity: 1; }
 .programme li:not(:last-child)::after { content: ""; position: absolute; left: 1.15rem; top: 2.4rem; bottom: .7rem; width: 2px; background: var(--periwinkle); }
 .programme aside { background: var(--butter); padding: 1.8rem; color: var(--ink); }
 .programme aside p { margin-top: .8rem; }
+
+.prices { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+.prices table { width: 100%; border-collapse: collapse; color: var(--ink); }
+.prices th { text-align: left; font-weight: 500; }
+.prices thead th { font-weight: 650; }
+.prices th, .prices td { padding: .85rem .8rem .85rem 0; border-bottom: 1px solid #c5d0ec; }
+.prices td { white-space: nowrap; }
+.prices tr > :last-child { text-align: right; padding-right: 0; font-weight: 650; }
+.prices p { margin-top: 1.2rem; font-size: .98rem; }
 
 .doctor { background: var(--ink); color: #dfe6fa; padding-block: clamp(4rem, 8vw, 7rem); }
 .doctor .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); }
@@ -121,7 +131,7 @@ footer a { margin-right: 1.2rem; display: inline-block; }
   .top { position: static; flex-wrap: wrap; gap: 0 1rem; }
   .top nav { order: 1; width: 100%; overflow-x: auto; white-space: nowrap; }
   html { scroll-padding-top: 1rem; }
-  .hero, .intro, .programme, .doctor .wrap, .faq, .dial.ready { grid-template-columns: minmax(0, 1fr); }
+  .hero, .intro, .programme, .prices, .doctor .wrap, .faq, .dial.ready { grid-template-columns: minmax(0, 1fr); }
   .ring { max-width: 27rem; width: 100%; margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

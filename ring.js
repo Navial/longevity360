@@ -17,7 +17,7 @@ const items = terms.map((dt, i) => {
   const arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
   for (const [k, v] of Object.entries({
     cx: 200, cy: 200, r: 172, pathLength: 360, 'data-level': level,
-    'stroke-dasharray': `${step - 2} ${360 - step + 2}`,
+    'stroke-dasharray': `${step - 2} 360`,
     transform: `rotate(${i * step - 89} 200 200)`,
   })) arc.setAttribute(k, v);
   svg.append(arc);
